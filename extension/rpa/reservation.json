@@ -1,0 +1,388 @@
+[
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376497777,
+      "event_index": 4,
+      "element": {
+        "nodeName": "INPUT",
+        "name": "userName",
+        "id": "userName",
+        "type": "text",
+        "size": "12",
+        "class": "text",
+        "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[3]/input[1]",
+        "text": "",
+        "left": 976.234375,
+        "right": 1080.234375,
+        "top": 133.671875,
+        "bottom": 152.671875
+      },
+      "focused_element": {
+        "nodeName": "INPUT",
+        "name": "userName",
+        "id": "userName",
+        "type": "text",
+        "size": "12",
+        "class": "text",
+        "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[3]/input[1]",
+        "text": "",
+        "left": 976.234375,
+        "right": 1080.234375,
+        "top": 133.671875,
+        "bottom": 152.671875
+      },
+      "x": 1062,
+      "y": 246,
+      "param": {
+        "element_chrome": {
+          "nodeName": "INPUT",
+          "name": "userName",
+          "id": "userName",
+          "type": "text",
+          "size": "12",
+          "class": "text",
+          "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[3]/input[1]",
+          "text": "",
+          "left": 976.234375,
+          "right": 1080.234375,
+          "top": 133.671875,
+          "bottom": 152.671875
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "TextInput",
+      "timestamp_ms": 1681376498358,
+      "event_index": 5,
+      "element": {
+        "nodeName": "INPUT",
+        "name": "password",
+        "type": "password",
+        "size": "12",
+        "class": "text",
+        "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[5]/input[1]",
+        "text": "",
+        "left": 1129.484375,
+        "right": 1233.484375,
+        "top": 133.671875,
+        "bottom": 152.671875
+      },
+      "focused_element": {
+        "nodeName": "INPUT",
+        "name": "userName",
+        "id": "userName",
+        "type": "text",
+        "size": "12",
+        "class": "text",
+        "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[3]/input[1]",
+        "text": "",
+        "left": 976.234375,
+        "right": 1080.234375,
+        "top": 133.671875,
+        "bottom": 152.671875
+      },
+      "param": {
+        "element_chrome": {
+          "nodeName": "INPUT",
+          "name": "password",
+          "type": "password",
+          "size": "12",
+          "class": "text",
+          "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[5]/input[1]",
+          "text": "",
+          "left": 1129.484375,
+          "right": 1233.484375,
+          "top": 133.671875,
+          "bottom": 152.671875
+        },
+        "text": "+rrrey0509"
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376499072,
+      "event_index": 7,
+      "element": {
+        "nodeName": "INPUT",
+        "type": "image",
+        "src": "initial/all/images/t_09.gif",
+        "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[6]/input[1]",
+        "text": "",
+        "left": 1235.484375,
+        "right": 1300.484375,
+        "top": 133.671875,
+        "bottom": 152.671875
+      },
+      "focused_element": {
+        "nodeName": "INPUT",
+        "type": "image",
+        "src": "initial/all/images/t_09.gif",
+        "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[6]/input[1]",
+        "text": "",
+        "left": 1235.484375,
+        "right": 1300.484375,
+        "top": 133.671875,
+        "bottom": 152.671875
+      },
+      "x": 1282,
+      "y": 242,
+      "param": {
+        "element_chrome": {
+          "nodeName": "INPUT",
+          "type": "image",
+          "src": "initial/all/images/t_09.gif",
+          "XPath": "/html/body/table[2]/tbody[1]/tr[1]/td[4]/table[1]/tbody[1]/tr[1]/td[6]/input[1]",
+          "text": "",
+          "left": 1235.484375,
+          "right": 1300.484375,
+          "top": 133.671875,
+          "bottom": 152.671875
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376504183,
+      "event_index": 9,
+      "element": {
+        "nodeName": "A",
+        "target": "_blank",
+        "class": "left",
+        "href": "/minichan/roamaction.jsp?id=509",
+        "XPath": "/html/body/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+        "text": "在线服务系统",
+        "left": 11,
+        "right": 83,
+        "top": 118,
+        "bottom": 140
+      },
+      "focused_element": {
+        "nodeName": "A",
+        "target": "_blank",
+        "class": "left",
+        "href": "/minichan/roamaction.jsp?id=509",
+        "XPath": "/html/body/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+        "text": "在线服务系统",
+        "left": 11,
+        "right": 83,
+        "top": 118,
+        "bottom": 140
+      },
+      "x": 65,
+      "y": 230,
+      "param": {
+        "element_chrome": {
+          "nodeName": "A",
+          "target": "_blank",
+          "class": "left",
+          "href": "/minichan/roamaction.jsp?id=509",
+          "XPath": "/html/body/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/div[1]/ul[1]/li[1]/a[1]",
+          "text": "在线服务系统",
+          "left": 11,
+          "right": 83,
+          "top": 118,
+          "bottom": 140
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376507449,
+      "event_index": 10,
+      "element": {
+        "nodeName": "A",
+        "class": "ui-link",
+        "vtype": "project",
+        "vid": "2566505715560448",
+        "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[2]/div[2]/div[1]/a[12]",
+        "text": "安全保卫",
+        "left": 877,
+        "right": 947,
+        "top": 307,
+        "bottom": 329
+      },
+      "focused_element": {
+        "nodeName": "BODY",
+        "XPath": "/html/body",
+        "text": "",
+        "left": 0,
+        "right": 1920,
+        "top": 0,
+        "bottom": 937
+      },
+      "x": 930,
+      "y": 419,
+      "param": {
+        "element_chrome": {
+          "nodeName": "A",
+          "class": "ui-link",
+          "vtype": "project",
+          "vid": "2566505715560448",
+          "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[2]/div[2]/div[1]/a[12]",
+          "text": "安全保卫",
+          "left": 877,
+          "right": 947,
+          "top": 307,
+          "bottom": 329
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376509080,
+      "event_index": 11,
+      "element": {
+        "nodeName": "SPAN",
+        "title": "学生访客预约",
+        "class": "color-666 text-bold text",
+        "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[6]/div[1]/div[3]/p[1]/span[1]",
+        "text": "\n\t\t\t\t\t\t\t\t学生访客预约\n\t\t\t\t\t\t\t",
+        "left": 155.828125,
+        "right": 385.109375,
+        "top": 552.984375,
+        "bottom": 572.984375
+      },
+      "focused_element": {
+        "nodeName": "BODY",
+        "XPath": "/html/body",
+        "text": "",
+        "left": 0,
+        "right": 1920,
+        "top": 0,
+        "bottom": 937
+      },
+      "x": 281,
+      "y": 664,
+      "param": {
+        "element_chrome": {
+          "nodeName": "SPAN",
+          "title": "学生访客预约",
+          "class": "color-666 text-bold text",
+          "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[6]/div[1]/div[3]/p[1]/span[1]",
+          "text": "\n\t\t\t\t\t\t\t\t学生访客预约\n\t\t\t\t\t\t\t",
+          "left": 155.828125,
+          "right": 385.109375,
+          "top": 552.984375,
+          "bottom": 572.984375
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376588492,
+      "event_index": 13,
+      "element": {
+        "nodeName": "A",
+        "class": "layui-layer-btn0",
+        "XPath": "/html/body/div[4]/div[3]/a[1]",
+        "text": "确认",
+        "left": 1007,
+        "right": 1065,
+        "top": 506.5,
+        "bottom": 536.5
+      },
+      "focused_element": {
+        "nodeName": "BODY",
+        "XPath": "/html/body",
+        "text": "",
+        "left": 0,
+        "right": 1920,
+        "top": 0,
+        "bottom": 937
+      },
+      "x": 1020,
+      "y": 623,
+      "param": {
+        "element_chrome": {
+          "nodeName": "A",
+          "class": "layui-layer-btn0",
+          "XPath": "/html/body/div[4]/div[3]/a[1]",
+          "text": "确认",
+          "left": 1007,
+          "right": 1065,
+          "top": 506.5,
+          "bottom": 536.5
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    },
+    {
+      "src": "chrome",
+      "type": "Click",
+      "timestamp_ms": 1681376604609,
+      "event_index": 14,
+      "element": {
+        "nodeName": "BUTTON",
+        "class": "btn btn-primary  pull-left btn-block",
+        "type": "button",
+        "style": "min-width: 180px;",
+        "id": "commit",
+        "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/button[1]",
+        "text": "申请",
+        "left": 809.71875,
+        "right": 989.71875,
+        "top": 777.140625,
+        "bottom": 807.140625
+      },
+      "focused_element": {
+        "nodeName": "BUTTON",
+        "class": "btn btn-primary  pull-left btn-block",
+        "type": "button",
+        "style": "min-width: 180px;",
+        "id": "commit",
+        "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/button[1]",
+        "text": "申请",
+        "left": 809.71875,
+        "right": 989.71875,
+        "top": 777.140625,
+        "bottom": 807.140625
+      },
+      "x": 886,
+      "y": 885,
+      "param": {
+        "element_chrome": {
+          "nodeName": "BUTTON",
+          "class": "btn btn-primary  pull-left btn-block",
+          "type": "button",
+          "style": "min-width: 180px;",
+          "id": "commit",
+          "XPath": "/html/body/div[1]/div[2]/div[12]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/button[1]",
+          "text": "申请",
+          "left": 809.71875,
+          "right": 989.71875,
+          "top": 777.140625,
+          "bottom": 807.140625
+        }
+      },
+      "top_window": {
+        "process_name": "Chrome"
+      }
+    }
+  ]

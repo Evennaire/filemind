@@ -1,0 +1,21 @@
+body {
+	font-family: arial;
+	font-size: 13pt;
+	margin: 0;
+	padding: 0;
+	color: #06477D;
+	height: 100px;
+	width: 200px;
+}
+button {
+	height: 20px;
+	width: auto;
+	outline:auto;
+	margin: 10px;
+	border: none;
+	border-radius: 5px;
+}
+button.current {
+	box-shadow: 0 0 0 2px white,
+				0 0 0 4px black;
+}

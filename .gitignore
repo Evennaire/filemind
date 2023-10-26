@@ -1,0 +1,17 @@
+obj/
+.vs/
+git
+*/__pycache__
+bin/Debug/log/*
+bin/Release/log/*
+bin/Debug/DawnCache/
+bin/Debug/GPUCache/
+bin/Debug/locales/
+bin/Debug/debug.log
+bin/Release/log/*
+bin/Release/log/*
+bin/Release/DawnCache/
+bin/Release/GPUCache/
+bin/Release/locales/
+bin/Release/debug.log
+bin/Debug/resource/prompt1_evolved.json
