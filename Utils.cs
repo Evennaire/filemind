@@ -13,6 +13,8 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using SharpToken;
+using IronPython.Hosting;
+using Microsoft.Scripting.Hosting;
 
 namespace WinEvents {
     static class Utils {
@@ -570,6 +572,14 @@ namespace WinEvents {
                     s.Send(message);
                 });
             }
+        }
+
+        public static void run_python(string script_filename) {
+
+            var engine = Python.CreateEngine();
+            var scope = engine.CreateScope();
+            var source = engine.CreateScriptSourceFromFile(Path.Combine(res_dir, script_filename));
+            source.Execute(scope);
         }
     }
 

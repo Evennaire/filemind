@@ -75,7 +75,19 @@ namespace WinEvents {
 
         // 最新的gpt分析结果，用于进化性
         public static ActionInfoCollection actionInfoCollection = new ActionInfoCollection();
-        
+
+
+
+        // file
+        FileWatcherManager file_watcher = null;
+        private static readonly object fileLock = new object();
+
+        JsonWriter file_json = null;
+        StreamWriter file_streamWriter = null;
+        List<JObject> file_event_list = null;
+
+        int file_event_idx = 0;
+
 
         public Form1_Main() {
             InitializeComponent();
@@ -109,6 +121,20 @@ namespace WinEvents {
 
             load_file_name = load_file_path.Split('\\').Last();
             initialize();
+
+
+            var settings = new CefSettings();
+            settings.CefCommandLineArgs.Add("disable-web-security", "1");
+            Cef.Initialize(settings);
+
+            if (!Form2_Init.check_initialized()) {
+                Form2_Init form2_Init = new Form2_Init();
+                form2_Init.init(new JArray());
+                form2_Init.ShowDialog();
+            }
+
+            
+
 
         }
 
@@ -242,8 +268,9 @@ namespace WinEvents {
                     }
 
                     string event_file = Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_event.json");
-                    //string op_file = Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_op.json");
+                    string op_file = Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_op.json");
                     string uitree_file = Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_uitree.json");
+                    string file_file = Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_file.json");
                     log_filepath = Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_log.txt");
                     load_file_path = event_file;
                     uitree_path = uitree_file;
@@ -263,12 +290,23 @@ namespace WinEvents {
                     ui_json.Formatting = Formatting.Indented;
                     ui_list = new List<JObject>();
 
-                    // op_list = new OperationList(this, ref event_list, op_file);
-                    // op_list.callback += loop_info;
+                    op_list = new OperationList(this, ref event_list, op_file);
+                    op_list.callback += loop_info;
 
                     rec = new Recorder(new ScreenRecorder(Path.Combine(Utils.log_dir, task_token, "log_" + task_token + "_rec.avi"), 5, 0, 30)); //SharpAvi.KnownFourCCs.Codecs.MotionJpeg
 
                     //Automation.AddStructureChangedEventHandler(AutomationElement.RootElement, TreeScope.Children, OnStructureChanged);
+
+                    // file
+                    if (file_watcher == null) file_watcher = new FileWatcherManager();
+                    file_watcher.FileEventCallback += file_event_list_add;
+                    file_watcher.start_watch();
+
+                    file_streamWriter = File.CreateText(file_file);
+                    file_json = new JsonTextWriter(file_streamWriter);
+                    file_json.Formatting = Formatting.Indented;
+                    file_json.WriteStartArray();
+                    file_event_list = new List<JObject>();
 
                 } else {
                     MessageBox.Show("安装钩子失败!");
@@ -329,6 +367,13 @@ namespace WinEvents {
                     rec = null;
                 }
 
+                // file
+                file_watcher.stop_watch();
+                file_watcher = null;
+                // 保存文件
+                file_json.WriteEndArray();
+                file_json.Flush();
+                file_streamWriter.Close();
 
 
             } else {
@@ -364,6 +409,20 @@ namespace WinEvents {
             }
             */
 
+        }
+
+        public void file_event_list_add(string action, string path1, string path2="") {
+            JObject file_event = new JObject() {
+                { "type", action },
+                { "path1", path1 },
+                { "path2", path2 },
+            };
+            if (file_event_list != null) {
+                file_event.Add("file_event_index", file_event_idx++);
+                file_event_list.Add(file_event);
+            }
+            file_event.WriteTo(file_json);
+            Console.WriteLine(file_event);
         }
 
         /// <summary>
@@ -407,7 +466,7 @@ namespace WinEvents {
                             t.Start();
                             */
                         } catch (Exception x) { MessageBox.Show("mouse left click error: " + x.ToString()); }
-                        
+
 
                     }
 
@@ -431,6 +490,16 @@ namespace WinEvents {
                         middle_click(event_object, e, get_timestamp_ms());
                     } catch (Exception x) { MessageBox.Show("mouse middle error: " + x.ToString()); }
                 }
+
+
+                Thread t = new Thread(new ThreadStart(() => {
+                    string path = FileController.get_current_filepath();
+                    if (path != "") {
+                        file_event_list_add("Op", path);
+                    }
+                }));
+                t.Start();
+
             }
         }
 
@@ -521,6 +590,13 @@ namespace WinEvents {
         /// 键盘输入
         /// </summary>
         void hook_KeyPress(object sender, KeyPressEventArgs e) {
+            Thread t = new Thread(new ThreadStart(() => {
+                string path = FileController.get_current_filepath();
+                if (path != "") {
+                    file_event_list_add("Op", path);
+                }
+            }));
+            t.Start();
         }
 
         /// <summary>
@@ -530,7 +606,7 @@ namespace WinEvents {
             
             Utils.stopwatch.Restart();
 
-
+            
             event_object.Add("timestamp_ms", timestamp);
             if (is_up)
                 event_object.Add("type", "mouse_up");
@@ -937,11 +1013,13 @@ namespace WinEvents {
         }
 
         private void button_repo_Click(object sender, EventArgs e) {
-            show_task_selection();
+            show_query();
         }
 
-        private void show_task_selection() {
-            
+        private void show_query() {
+            Form3_Query query = new Form3_Query();
+            query.init(new JArray());
+            query.ShowDialog();
         }
 
 

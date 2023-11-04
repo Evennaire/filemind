@@ -14,14 +14,28 @@ namespace WinEvents {
         public string summary;
 
 
-
-
         public static Document read_file_content(string path) {
             return null;
         }
 
 
         public static List<Document> scan_file(List<string> allowed_dir_paths) {
+            // 获取文件夹下所有文件列表
+
+            // 存入数据库
+
+
+
+            // 对每个文件读取文档内容
+
+            // read_file_content
+
+            // 文档内容结构化
+
+            // 向量化存入数据库
+            
+
+
             return null;
         }
 

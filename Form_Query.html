@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>用户与机器人对话</title>
+    <style>
+        #chat-container {
+            width: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        .message {
+            margin: 5px;
+            padding: 5px;
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>用户与机器人对话</h1>
+
+    <!-- 对话容器 -->
+    <div id="chat-container">
+        <div class="message">Bot: 你好！这是机器人。</div>
+        <div class="message">User: 你好！</div>
+        <!-- 在这里显示用户和机器人的对话 -->
+    </div>
+
+    <!-- 用户输入框 -->
+    <input type="text" id="user-input" placeholder="在这里输入消息">
+
+    <script>
+        var chatContainer = document.getElementById("chat-container");
+        var userInput = document.getElementById("user-input");
+
+        userInput.addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                // 用户按下 Enter 键时，将用户输入的消息添加到对话容器中
+                var userMessage = userInput.value;
+                addMessage("User", userMessage);
+
+                // 在此处添加机器人的回复逻辑
+                var botReply = window.api.chatBot(userMessage);
+                addMessage("Bot", botReply);
+
+                // 清空用户输入框
+                userInput.value = "";
+            }
+        });
+
+        function addMessage(sender, message) {
+            var messageDiv = document.createElement("div");
+            messageDiv.className = "message";
+            messageDiv.textContent = sender + ": " + message;
+            chatContainer.appendChild(messageDiv);
+        }
+    </script>
+</body>
+</html>

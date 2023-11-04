@@ -364,6 +364,13 @@ namespace WinEvents {
                 op_object.Add("context", current_event["context"]);
                 op_object.Add("param", new JObject());
                 this.insert(op_object);
+
+                // FileSave
+                if (true) {
+                    if (form != null) { form.file_event_list_add("FileSave", FileController.get_current_filepath()); }
+                }
+
+
             } else if (current_event["keydata"].ToString() == "Return") {
                 // 回车
                 JObject op_object = new JObject();
@@ -1103,7 +1110,26 @@ namespace WinEvents {
 
                         op_list.Remove(current_op);
                         this.insert(op_object);
+
+
+                        // FileClose
+                        //if (true) {
+                        //    Console.WriteLine("FileClose", FileController.get_current_filepath());
+                        //}
+
                         return true;
+                    } else if (((JObject)current_op["data"]["element"]).HasValues
+                        && ((JObject)current_op["data"]["element"]).ContainsKey("autoids")
+                        && ((JArray)current_op["data"]["element"]["autoids"]).Count > 0
+                        && (current_op["data"]["element"]["autoids"][0]["name"].ToString().Contains("保存")
+                            || current_op["data"]["element"]["autoids"][0]["name"].ToString().Contains("Save"))) {
+                        
+                        // FileSave
+                        if (true) {
+                            if (form != null) { form.file_event_list_add("FileSave", FileController.get_current_filepath()); }
+
+                        }
+
                     } else if (((JObject)current_op["data"]["element"]).HasValues
                         && ((JObject)current_op["data"]["element"]).ContainsKey("autoids")
                         && ((JArray)current_op["data"]["element"]["autoids"]).Count > 1
@@ -1163,6 +1189,16 @@ namespace WinEvents {
                     op_list.Remove(current_op);
                     op_list.Remove(last_op_1);
                     this.insert(op_object);
+
+
+
+
+                    // FileOpen
+                    //if (op_object["top_window"]["process_name"].ToString() == "explorer") {
+                    //    Console.WriteLine("FileOpen", path);
+                    //}
+
+
                     return true;
                 }
             }
