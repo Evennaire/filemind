@@ -1,5 +1,8 @@
-﻿using System;
+﻿using Microsoft.Office.Interop.Word;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,25 +17,47 @@ namespace WinEvents {
         public string summary;
 
 
-        public static Document read_file_content(string path) {
-            return null;
-        }
+        public static async Task<List<Document>> scan_file(List<string> allowed_dir_paths) {
+            foreach (string dirPath in allowed_dir_paths) {
+                // 获取文件夹下所有文件（包括子文件夹里的文件）列表
+                Console.WriteLine("scanning " + dirPath);
+                if (Directory.Exists(dirPath)) {
+                    string[] files = Directory.GetFiles(dirPath, "*.*", SearchOption.AllDirectories);
+
+                    foreach (string filePath in files) {
+                        // 过滤文件类型或其他条件，以确定是否要处理文件
+                        if (IsFileToProcess(filePath)) {
+
+                            // 处理文件
+                            Dictionary<string, object> parameters = new Dictionary<string, object> {
+                                // { "param1", "stringParam1" },
+                                // { "param2", "stringParam2" },
+                                { "file", filePath }
+                            };
+                            JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:5000/processFile", parameters);
+                            if (result["status"].ToString() == "200") {
+                                // 读取成功
+                                JObject structured_content = result["payload"] as JObject;
+                                Console.WriteLine(structured_content);
+                            
+                            } else {
+                                // 读取失败
+                            }
 
 
-        public static List<Document> scan_file(List<string> allowed_dir_paths) {
-            // 获取文件夹下所有文件列表
-
-            // 存入数据库
+                            // 将 document 存入数据库
 
 
 
-            // 对每个文件读取文档内容
 
-            // read_file_content
 
-            // 文档内容结构化
 
-            // 向量化存入数据库
+                        }
+                    }
+                } else {
+                    Console.WriteLine($"Directory not found: {dirPath}");
+                }
+            }
             
 
 
@@ -40,7 +65,11 @@ namespace WinEvents {
         }
 
 
-
+        private static bool IsFileToProcess(string filePath) {
+            // 在此处编写用于过滤文件的逻辑，例如文件类型检查
+            // 如果要处理文件，返回 true，否则返回 false
+            return filePath.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase);
+        }
 
     }
 

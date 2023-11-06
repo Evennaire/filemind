@@ -13,8 +13,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using SharpToken;
-using IronPython.Hosting;
-using Microsoft.Scripting.Hosting;
+using System.Net.Http;
 
 namespace WinEvents {
     static class Utils {
@@ -129,6 +128,34 @@ namespace WinEvents {
             } catch (Exception e) { }
             
             return res;
+        }
+
+
+        static public async Task<JObject> PostDataToApiAsync(string apiUrl, Dictionary<string, object> parameters) {
+            using (var client = new HttpClient())
+            using (var content = new MultipartFormDataContent()) {
+                foreach (var parameter in parameters) {
+                    if (parameter.Key.ToLower().Contains("file") && parameter.Value is string filePath) {
+
+                        var fileStream = new FileStream(filePath, FileMode.Open);
+                        var fileContent = new StreamContent(fileStream);
+                        content.Add(fileContent, parameter.Key, Path.GetFileName(filePath));
+                    } else if (parameter.Value is string stringValue) {
+
+                        content.Add(new StringContent(stringValue), parameter.Key);
+                    }
+                }
+
+                var response = await client.PostAsync(apiUrl, content); // 异步POST请求
+                if (response.IsSuccessStatusCode) {
+                    string content_string = await response.Content.ReadAsStringAsync();
+                    JObject content_obj = JObject.Parse(content_string);
+                    return content_obj;
+                } else {
+
+                    throw new HttpRequestException("HTTP request failed with status code: " + response.StatusCode);
+                }
+            }
         }
 
 
@@ -574,13 +601,6 @@ namespace WinEvents {
             }
         }
 
-        public static void run_python(string script_filename) {
-
-            var engine = Python.CreateEngine();
-            var scope = engine.CreateScope();
-            var source = engine.CreateScriptSourceFromFile(Path.Combine(res_dir, script_filename));
-            source.Execute(scope);
-        }
     }
 
 }

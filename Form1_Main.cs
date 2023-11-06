@@ -99,7 +99,6 @@ namespace WinEvents {
             //this.FormBorderStyle = FormBorderStyle.None;
 
 
-
         }
 
         private void Form1_Load(object sender, EventArgs e) {
@@ -127,6 +126,11 @@ namespace WinEvents {
             settings.CefCommandLineArgs.Add("disable-web-security", "1");
             Cef.Initialize(settings);
 
+
+
+
+
+            Api.ResetConfig();
             if (!Form2_Init.check_initialized()) {
                 Form2_Init form2_Init = new Form2_Init();
                 form2_Init.init(new JArray());

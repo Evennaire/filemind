@@ -11,8 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
-using Microsoft.Office.Interop.Word;
-using static Community.CsharpSqlite.Sqlite3;
+using System.Threading;
 
 namespace WinEvents {
 
@@ -38,8 +37,9 @@ namespace WinEvents {
         }
 
         public static bool check_initialized() {
-            
 
+            System.Collections.Specialized.StringCollection allowedFolders = Properties.Settings.Default.AllowedFolders;
+            if (allowedFolders != null && allowedFolders.Count > 0) return true;
             return false;
         }
 
@@ -66,7 +66,7 @@ namespace WinEvents {
             byte[] elementsJsonBytes = Encoding.UTF8.GetBytes(elementsJson);
             string base64ElementsJson = Convert.ToBase64String(elementsJsonBytes);
 
-            string htmlFilePath = "WinEvents.Form_Init.htm";
+            string htmlFilePath = "WinEvents.Form2_Init.htm";
 
             string html = Utils.GetEmbeddedResource(htmlFilePath);
             //html = html.Replace("/*ELEMENTS*/", base64ElementsJson);
@@ -78,7 +78,7 @@ namespace WinEvents {
             chromiumWebBrowser1.BrowserSettings = settings;
             chromiumWebBrowser1.LoadHtml(html, base64Encode: true);
             //chromiumWebBrowser1.Load(htmlFileUrl);
-
+            Console.WriteLine(Thread.CurrentThread.GetApartmentState());
         }
 
 

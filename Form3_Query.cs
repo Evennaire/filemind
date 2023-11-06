@@ -58,7 +58,7 @@ namespace WinEvents {
             byte[] elementsJsonBytes = Encoding.UTF8.GetBytes(elementsJson);
             string base64ElementsJson = Convert.ToBase64String(elementsJsonBytes);
 
-            string htmlFilePath = "WinEvents.Form_Query.html";
+            string htmlFilePath = "WinEvents.Form3_Query.html";
 
             string html = Utils.GetEmbeddedResource(htmlFilePath);
             html = html.Replace("/*ELEMENTS*/", base64ElementsJson);
