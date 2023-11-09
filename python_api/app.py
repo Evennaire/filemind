@@ -7,6 +7,7 @@ from readExcel import process_all_sheets
 app = Flask(__name__)
 
 app.config['UPLOAD_FOLDER'] = '.'
+app.config['DEBUG'] = True
 
 @app.route("/")
 def hello_world():
