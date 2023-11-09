@@ -65,7 +65,7 @@ def get_header_rows_count(df):
     how_much = gpt4_api_1("有几行表头？直接输出数字，如2", [construct_user(str(df.head()))])
     match = re.search(r'\d+', how_much)
     if match:
-        print(int(match.group()))
+        print("match.group: " + str(int(match.group())))
         return int(match.group())
     else:
         raise ValueError("No numbers found.")

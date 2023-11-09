@@ -1,5 +1,7 @@
 from flask import Flask, request
 import os
+from database import store_to_db, load_from_db
+from embedding import process_embedding
 from readExcel import process_all_sheets
 
 app = Flask(__name__)
@@ -47,3 +49,49 @@ def read_file():
         response['status'] = 400
         response['message'] = "Invalid file type. Currently we only support xlsx, docx"
         return response
+
+
+@app.route("/createEmbedding", methods=['POST'])
+def create_embedding():
+    response = {
+        'status': 200,
+        'message': "success",
+        'payload': {}
+    }
+
+    contents = request.form.get("string").split("$FILEMIND$")
+    contents = [item for item in contents if item]
+    if not contents:
+        response['status'] = 400
+        response['message'] = "No content"
+        return response
+
+    embeddings = process_embedding(contents)
+    embedding_cnt = store_to_db(contents, embeddings)
+    response['payload'] = {
+        "count": embedding_cnt
+    }
+    return response
+
+
+@app.route("/queryAgent", methods=['POST'])
+def query_agent():
+    response = {
+        'status': 200,
+        'message': "success",
+        'payload': {}
+    }
+
+    content = request.form.get("string")
+    if not content:
+        response['status'] = 400
+        response['message'] = "No content"
+        return response
+
+    embedding = process_embedding(content)
+    answer = load_from_db(content, embedding)
+
+    response['payload'] = {
+        "answer": answer
+    }
+    return response
