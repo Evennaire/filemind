@@ -41,9 +41,10 @@
                 addMessage("User", userMessage);
 
                 // 在此处添加机器人的回复逻辑
-                var botReply = window.api.chatBot(userMessage);
-                addMessage("Bot", botReply);
-
+                window.api.chatBot(userMessage, function (botReply) {
+                    addMessage("Bot", botReply);
+                });
+                
                 // 清空用户输入框
                 userInput.value = "";
             }

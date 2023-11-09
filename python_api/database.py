@@ -73,8 +73,9 @@ def load_from_db(content, embedding) -> str:
 		include_metadata=True
 	)
 	contexts = [item['metadata']['data'] for item in results['matches']]
-
+	
  	# 构造 Prompt 并调用 GPT-4 API
 	prompt = "\n\n" + "\n\n---\n\n".join(contexts) + "\n\n-----\n\n"
-	answer = gpt4_api_1(content, [construct_user(prompt)])
+	print(prompt)
+	answer = turbo_api(content, [construct_user(prompt)])
 	return answer

@@ -1,4 +1,7 @@
 ﻿using CefSharp;
+using CefSharp.DevTools.Network;
+using Microsoft.Office.Interop.Excel;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -66,13 +69,30 @@ namespace WinEvents {
             return;
         }
 
-        public string ChatBot(string query) {
-            Console.WriteLine("from user:" + query);
-            // 向量化
-            // 查询数据库
-            // 处理成展示结果
-            string ans = "yes";
-            return ans;
+        public void ChatBot(string query, IJavascriptCallback callback) {
+            Thread t = new Thread(
+                new ThreadStart(
+                    async () => {
+                        Console.WriteLine("from user:" + query);
+                        Dictionary<string, object> parameters = new Dictionary<string, object> {
+                            { "string", query },
+                        };
+
+                        JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:5000/queryAgent", parameters);
+
+                        if (result["status"].ToString() == "200") {
+                            // 查询成功
+                            JObject response = result["payload"] as JObject;
+                            Console.WriteLine(response["answer"].ToString());
+                            await callback.ExecuteAsync(response["answer"].ToString());
+                        } else {
+                            await callback.ExecuteAsync("Error: " + result["message"].ToString());
+                        }
+                    }
+                )
+            );
+            t.SetApartmentState(ApartmentState.STA);
+            t.Start();
         }
 
         public string Fill(string file) {
