@@ -34,24 +34,28 @@ namespace WinEvents {
                                 // { "param2", "stringParam2" },
                                 { "file", filePath }
                             };
-                            JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:5000/processFile", parameters);
+                            JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:8765/processFile", parameters);
                             if (result["status"].ToString() == "200") {
                                 // 读取成功
                                 JObject structured_content = result["payload"] as JObject;
                                 Console.WriteLine(structured_content);
-                            
-                            } else {
+
+                                IList<JToken> list = structured_content;
+                                for (int i = 0; i < list.Count; i++) {
+                                    JProperty sheet = (JProperty)list[i];
+                                    string param_strings = "";
+                                    foreach (JObject info in sheet.Value) {
+                                        param_strings += "$FILEMIND$" + info.ToString();
+                                    }
+                                    parameters = new Dictionary<string, object> {
+                                        { "string", param_strings }
+                                    };
+                                    await Utils.PostDataToApiAsync("http://127.0.0.1:8765/createEmbedding", parameters);
+                                }
+                            }
+                            else {
                                 // 读取失败
                             }
-
-
-                            // 将 document 存入数据库
-
-
-
-
-
-
                         }
                     }
                 } else {

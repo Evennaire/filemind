@@ -2,6 +2,7 @@ obj/
 .vs/
 git
 */__pycache__
+python_api/*.log
 bin/Debug/log/*
 bin/Release/log/*
 bin/Debug/DawnCache/
