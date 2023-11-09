@@ -34,7 +34,7 @@ namespace WinEvents {
                                 // { "param2", "stringParam2" },
                                 { "file", filePath }
                             };
-                            JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:8765/processFile", parameters);
+                            JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:5000/processFile", parameters);
                             if (result["status"].ToString() == "200") {
                                 // 读取成功
                                 JObject structured_content = result["payload"] as JObject;
@@ -50,7 +50,7 @@ namespace WinEvents {
                                     parameters = new Dictionary<string, object> {
                                         { "string", param_strings }
                                     };
-                                    await Utils.PostDataToApiAsync("http://127.0.0.1:8765/createEmbedding", parameters);
+                                    await Utils.PostDataToApiAsync("http://127.0.0.1:5000/createEmbedding", parameters);
                                 }
                             }
                             else {
