@@ -3,6 +3,7 @@ import os
 from database import store_to_db, load_from_db
 from embedding import process_embedding
 from readExcel import process_all_sheets
+from readWord import *
 
 app = Flask(__name__)
 
@@ -43,8 +44,16 @@ def read_file():
         response['payload'] = process_res
         return response
     elif file.filename.endswith(".docx"):
-        file.save(os.path.join(app.config['UPLOAD_FOLDER'], file.filename))
-        #response['payload'] = process_res
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], file.filename)
+        file.save(file_path)
+        assert len(file.filename.split(".")) == 2
+        excel_filename = file.filename.split(".")[0] + ".xlsx"
+        output_path = os.path.join(app.config['UPLOAD_FOLDER'], excel_filename)
+        process_res = process_word_generate_excel(file_path, output_path)
+        os.remove(file_path)
+        os.remove(output_path)
+        
+        response['payload'] = process_res
         return response
     else:
         response['status'] = 400
