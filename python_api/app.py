@@ -50,10 +50,16 @@ def read_file():
         excel_filename = file.filename.split(".")[0] + ".xlsx"
         output_path = os.path.join(app.config['UPLOAD_FOLDER'], excel_filename)
         process_res = process_word_generate_excel(file_path, output_path)
+        process_non_table_content = get_non_table_content(file_path)
+        process_json_table_content = get_table_content_to_json(file_path)
         os.remove(file_path)
         os.remove(output_path)
         
-        response['payload'] = process_res
+        response['payload'] = {
+            'word_to_excel_result': process_res,
+            'non_table_content': process_non_table_content,
+            'table_content_as_json': process_json_table_content
+        }
         return response
     else:
         response['status'] = 400
