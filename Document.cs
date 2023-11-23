@@ -1,4 +1,5 @@
 ﻿using Microsoft.Office.Interop.Word;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -27,31 +28,23 @@ namespace WinEvents {
                     foreach (string filePath in files) {
                         // 过滤文件类型或其他条件，以确定是否要处理文件
                         if (IsFileToProcess(filePath)) {
-
                             // 处理文件
                             Dictionary<string, object> parameters = new Dictionary<string, object> {
-                                // { "param1", "stringParam1" },
-                                // { "param2", "stringParam2" },
                                 { "file", filePath }
                             };
                             JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:5000/processFile", parameters);
                             if (result["status"].ToString() == "200") {
                                 // 读取成功
                                 JObject structured_content = result["payload"] as JObject;
-                                Console.WriteLine(structured_content);
+                                string jsonList = JsonConvert.SerializeObject(structured_content);
+                                string fileName = filePath.Split('\\').Last();
+                                Console.WriteLine(fileName);
+                                parameters = new Dictionary<string, object> {
+                                    { "stringList", jsonList},
+                                    { "name", fileName},
+                                };
 
-                                IList<JToken> list = structured_content;
-                                for (int i = 0; i < list.Count; i++) {
-                                    JProperty sheet = (JProperty)list[i];
-                                    string param_strings = "";
-                                    foreach (JObject info in sheet.Value) {
-                                        param_strings += "$FILEMIND$" + info.ToString();
-                                    }
-                                    parameters = new Dictionary<string, object> {
-                                        { "string", param_strings }
-                                    };
-                                    await Utils.PostDataToApiAsync("http://127.0.0.1:5000/createEmbedding", parameters);
-                                }
+                                await Utils.PostDataToApiAsync("http://127.0.0.1:5000/createEmbedding", parameters);
                             }
                             else {
                                 // 读取失败

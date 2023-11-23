@@ -1,3 +1,5 @@
+from typing import List, Dict
+
 import hashlib
 import openai
 import pinecone
@@ -17,28 +19,32 @@ def init_db() -> pinecone.index.Index:
     index = pinecone.Index("filecopilot")
     return index
 
-def store_to_db(contents, embeddings) -> int:
+def store_to_db(file_name: str, embeddings: Dict[str, List]) -> int:
 	# 构造 Pinecone index 数据格式
 	index = init_db()
 	inputs = []
-	for i in range(len(contents)):
-		content = contents[i]
-		embedding = embeddings[i]
-		inputs.append({
-			"id": hash(content),
-			"values": embedding,
-			"metadata": {"data": content}
-		})
+	count = 0
+	for sheet_name, sheet_content in embeddings.items():
+		contents = [item[0] for item in sheet_content]
+		vectors = [item[1] for item in sheet_content]
 
-	# 将 embedding 存入 Pinecone index
-	try:
-		response = index.upsert(inputs)
-		print(response["upserted_count"])
-		return response["upserted_count"]
-	except Exception as e:
-		with open(LOG_FILE, 'a') as f:
-			print(f"Error: {e}", file=f)
-	return 0
+		for i in range(len(contents)):
+			content = contents[i]
+			embedding = vectors[i]
+			inputs.append({
+				"id": hash(content),
+				"values": embedding,
+				"metadata": {"data": content, "sheet_name": sheet_name, "file_name": file_name}
+			})
+
+		# 将 embedding 存入 Pinecone index
+		try:
+			response = index.upsert(inputs)
+			count += int(response["upserted_count"])
+		except Exception as e:
+			with open(LOG_FILE, 'a') as f:
+				print(f"Error: {e}", file=f)
+	return count
 
 def load_from_db(content, embedding) -> str:
 	"""
@@ -48,17 +54,11 @@ def load_from_db(content, embedding) -> str:
 			{
 				'id': '82568d95b4bbe32662719c2dbdd8e698',
 				'metadata': {
-					'data': 'ORIGINAL_DATA'
+					'data': 'ORIGINAL_DATA',
+					'file_name': 'FILE_NAME',
+					'sheet_name': 'SHEET_NAME'
 				},
 				'score': 0.999999881,
-				'values': []
-			},
-			{
-				'id': '82568d95b4bbe32662719c2dbdd8e698',
-				'metadata': {
-					'data': 'ORIGINAL_DATA'
-				},
-				'score': 1.00000024,
 				'values': []
 			}
 		],
