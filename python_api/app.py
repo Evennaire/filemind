@@ -1,5 +1,6 @@
 from flask import Flask, request
 import os
+import json
 from database import store_to_db, load_from_db, clear_db
 from embedding import process_embedding
 from readExcel import process_all_sheets
@@ -93,15 +94,17 @@ def create_embedding():
         'payload': {}
     }
 
-    contents = request.form.get("string").split("$FILEMIND$")
-    contents = [item for item in contents if item]
-    if not contents:
+    contents = request.form.get("stringList")
+    file_name = request.form.get("name")
+    if not contents or not file_name:
         response['status'] = 400
         response['message'] = "No content"
         return response
 
-    embeddings = process_embedding(contents)
-    embedding_cnt = store_to_db(contents, embeddings)
+    json_contents = json.loads(contents)
+    embeddings = process_embedding(json_contents, 1)
+    embedding_cnt = store_to_db(file_name, embeddings)
+    print("Processed embedding count: ", embedding_cnt)
     response['payload'] = {
         "count": embedding_cnt
     }
@@ -122,14 +125,13 @@ def query_agent():
         response['message'] = "No content"
         return response
 
-    embedding = process_embedding(content)
+    embedding = process_embedding(content, 0)
     answer = load_from_db(content, embedding)
 
     response['payload'] = {
         "answer": answer
     }
     return response
-
 
 @app.route("/clearDatabase", methods=['POST'])
 def clear_database():
@@ -144,3 +146,6 @@ def clear_database():
     response['payload'] = {
     }
     return response
+
+if __name__ == "__main__":
+    app.run(host='127.0.0.1', port=5000)
