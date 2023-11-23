@@ -72,7 +72,8 @@ namespace WinEvents {
         private static bool IsFileToProcess(string filePath) {
             // 在此处编写用于过滤文件的逻辑，例如文件类型检查
             // 如果要处理文件，返回 true，否则返回 false
-            return filePath.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase);
+            return filePath.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase) ||
+                filePath.EndsWith(".docx", StringComparison.OrdinalIgnoreCase);
         }
 
     }
