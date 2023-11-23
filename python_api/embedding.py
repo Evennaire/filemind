@@ -23,7 +23,7 @@ def process_embedding(text: Dict[str, Dict], mode: int, model: str ="text-embedd
         except Exception as e:
             with open(LOG_FILE, 'a') as f:
                 print(f"Error: {e}", file=f)
-    # Excel
+    # Excel or Word
     if mode == 1:
         embeddings = {}
         for sheet_name, sheet_content in text.items():
