@@ -131,18 +131,20 @@ namespace WinEvents {
         }
 
 
-        static public async Task<JObject> PostDataToApiAsync(string apiUrl, Dictionary<string, object> parameters) {
+        static public async Task<JObject> PostDataToApiAsync(string apiUrl, Dictionary<string, object> parameters=null) {
             using (var client = new HttpClient())
             using (var content = new MultipartFormDataContent()) {
-                foreach (var parameter in parameters) {
-                    if (parameter.Key.ToLower().Contains("file") && parameter.Value is string filePath) {
+                if (parameters != null) {
+                    foreach (var parameter in parameters) {
+                        if (parameter.Key.ToLower().Contains("file") && parameter.Value is string filePath) {
 
-                        var fileStream = new FileStream(filePath, FileMode.Open);
-                        var fileContent = new StreamContent(fileStream);
-                        content.Add(fileContent, parameter.Key, Path.GetFileName(filePath));
-                    } else if (parameter.Value is string stringValue) {
+                            var fileStream = new FileStream(filePath, FileMode.Open);
+                            var fileContent = new StreamContent(fileStream);
+                            content.Add(fileContent, parameter.Key, Path.GetFileName(filePath));
+                        } else if (parameter.Value is string stringValue) {
 
-                        content.Add(new StringContent(stringValue), parameter.Key);
+                            content.Add(new StringContent(stringValue), parameter.Key);
+                        }
                     }
                 }
 

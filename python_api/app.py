@@ -1,6 +1,6 @@
 from flask import Flask, request
 import os
-from database import store_to_db, load_from_db
+from database import store_to_db, load_from_db, clear_db
 from embedding import process_embedding
 from readExcel import process_all_sheets
 
@@ -94,5 +94,20 @@ def query_agent():
 
     response['payload'] = {
         "answer": answer
+    }
+    return response
+
+
+@app.route("/clearDatabase", methods=['POST'])
+def clear_database():
+    response = {
+        'status': 200,
+        'message': "success",
+        'payload': {}
+    }
+
+    clear_db()
+
+    response['payload'] = {
     }
     return response

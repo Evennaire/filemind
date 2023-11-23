@@ -50,7 +50,7 @@ namespace WinEvents {
 
         }
 
-        public async void InitializeDatabase(List<string> paths) {
+        public async void InitializeDatabase(List<string> paths, IJavascriptCallback callback) {
 
             Console.WriteLine("Folders to initialize: ");
             paths.ForEach(p => Console.WriteLine(p));
@@ -65,6 +65,7 @@ namespace WinEvents {
 
             await Document.scan_file(paths);
 
+            await callback.ExecuteAsync();
 
             return;
         }

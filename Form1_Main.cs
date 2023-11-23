@@ -101,7 +101,7 @@ namespace WinEvents {
 
         }
 
-        private void Form1_Load(object sender, EventArgs e) {
+        private async void Form1_Load(object sender, EventArgs e) {
             SetProcessDPIAware();
 
 
@@ -131,6 +131,8 @@ namespace WinEvents {
 
 
             Api.ResetConfig();
+            // 清空数据库
+            // await Utils.PostDataToApiAsync("http://127.0.0.1:5000/clearDatabase");
             if (!Form2_Init.check_initialized()) {
                 Form2_Init form2_Init = new Form2_Init();
                 form2_Init.init(new JArray());
