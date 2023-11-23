@@ -53,7 +53,10 @@
 
 
         document.getElementById("initializeButton").addEventListener("click", function () {
-            var result = window.api.initializeDatabase(selectedFolders);
+            window.api.initializeDatabase(selectedFolders, function () {
+                // 初始化完成callback
+                alert('初始化已完成'); // 弹出提示
+            });
         })
 
 
