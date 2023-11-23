@@ -68,7 +68,7 @@ def load_from_db(content, embedding) -> str:
 	# 查询 Pinecone index
 	index = init_db()
 	results = index.query(
-		top_k=16, 
+		top_k=5, 
 		vector=embedding,
 		include_metadata=True
 	)
@@ -77,5 +77,11 @@ def load_from_db(content, embedding) -> str:
  	# 构造 Prompt 并调用 GPT-4 API
 	prompt = "\n\n" + "\n\n---\n\n".join(contexts) + "\n\n-----\n\n"
 	print(prompt)
-	answer = turbo_api(content, [construct_user(prompt)])
+	answer = gpt4_api_1(content, [construct_user(prompt)])
 	return answer
+
+
+def clear_db() -> str:
+	index = init_db()
+	delete_response = index.delete(deleteAll=True, nameSpace="filecopilot")
+	return delete_response

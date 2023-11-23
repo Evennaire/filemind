@@ -41,17 +41,20 @@ namespace WinEvents {
                                 Console.WriteLine(structured_content);
 
                                 IList<JToken> list = structured_content;
+                                int vector_cnt = 0;
                                 for (int i = 0; i < list.Count; i++) {
                                     JProperty sheet = (JProperty)list[i];
                                     string param_strings = "";
                                     foreach (JObject info in sheet.Value) {
                                         param_strings += "$FILEMIND$" + info.ToString();
+                                        vector_cnt++;
                                     }
                                     parameters = new Dictionary<string, object> {
                                         { "string", param_strings }
                                     };
                                     await Utils.PostDataToApiAsync("http://127.0.0.1:5000/createEmbedding", parameters);
                                 }
+                                Console.WriteLine($"Processed: {filePath}, {vector_cnt} vectors added");
                             }
                             else {
                                 // 读取失败
