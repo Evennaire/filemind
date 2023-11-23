@@ -78,5 +78,8 @@ def get_table_content_to_json(input_path):
     document_ordered_content = read_word_document(input_path)
     table_content = print_table_content(document_ordered_content)
     table_content_structured = gpt4_api_1("把这段文字转成结构化的 JSON 数据（key: value的格式，例如“姓名:xx”），只需要输出转换后的 JSON，不要遗漏任何数据", [construct_user(str(table_content))])
-    table_content_structured = json.loads(table_content_structured)
-    return table_content_structured
+    try:
+        table_content_structured = json.loads(table_content_structured)
+        return table_content_structured
+    except:
+        return None
