@@ -102,7 +102,7 @@ def create_embedding():
         return response
 
     json_contents = json.loads(contents)
-    embeddings = process_embedding(json_contents)
+    embeddings = process_embedding(json_contents, 1)
     embedding_cnt = store_to_db(file_name, embeddings)
     print("Processed embedding count: ", embedding_cnt)
     response['payload'] = {
@@ -125,7 +125,7 @@ def query_agent():
         response['message'] = "No content"
         return response
 
-    embedding = process_embedding(content)
+    embedding = process_embedding(content, 0)
     answer = load_from_db(content, embedding)
 
     response['payload'] = {
