@@ -79,6 +79,12 @@
     <Compile Include="Form3_Query.Designer.cs">
       <DependentUpon>Form3_Query.cs</DependentUpon>
     </Compile>
+    <Compile Include="Form4_Typeline.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form4_Typeline.Designer.cs">
+      <DependentUpon>Form4_Typeline.cs</DependentUpon>
+    </Compile>
     <Compile Include="Operation.cs" />
     <Compile Include="UIController.cs" />
     <Compile Include="ChromeExtension.cs" />
@@ -105,6 +111,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form3_Query.resx">
       <DependentUpon>Form3_Query.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form4_Typeline.resx">
+      <DependentUpon>Form4_Typeline.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -214,6 +223,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Form2_Init.htm" />
     <EmbeddedResource Include="Form3_Query.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Form4_Typeline.html" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -466,14 +466,15 @@ namespace WinEvents {
                 }
                 return null;
             }
-
+            /*
             while (check_empty(element)) {
                 IUIAutomationTreeWalker walker = cui.ControlViewWalker;
                 element = walker.GetParentElement(element);
             }
+            */
 
             getElementInfo(element, element_obj);
-
+            /*
             // 针对word特殊处理：获取点击了哪一段textRange，对每一段textrange进行排查
             if (element_obj["autoids"].Count() > 0
                 && element_obj["autoids"][0]["autoid"].ToString() == "Body"
@@ -525,6 +526,7 @@ namespace WinEvents {
 
             }
 
+            */
 
             if (element_obj["autoids"].Count() > 0 && (element_obj["autoids"][0]["autoid"].ToString() == "ThreadWaitDialogWindow" ||
                                                        element_obj["autoids"][0]["autoid"].ToString() == "ThreadedWaitDialogWindow")) {
@@ -586,7 +588,7 @@ namespace WinEvents {
             getElementInfo(element, element_obj);
 
 
-
+            /*
             if (element_obj["autoids"].Count() > 0) {
                 bool is_edit = false;
                 int document_depth = -1;
@@ -678,7 +680,7 @@ namespace WinEvents {
                 }
 
             } 
-
+            */
             
             
            
