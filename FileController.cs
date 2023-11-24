@@ -1,4 +1,5 @@
 ﻿using Microsoft.Office.Interop.Excel;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,8 +15,7 @@ namespace WinEvents {
     public delegate void FileEventHandlerCallback(string action, string path1, string path2="");
 
     internal class FileController {
-
-
+        
         static public string get_current_filepath() {
             string current_filepath = "";
             string process = UIController.get_process();
@@ -75,6 +75,41 @@ namespace WinEvents {
 
 
 
+        static public void on_new_op(JObject new_event) {
+            // 填写操作
+            JObject element = new JObject();
+            // 1. 点击
+            if (new_event.Value<string>("type") == "mouse") {
+                UIController.getElementInfoFromCursor(new_event.Value<int>("x"), new_event.Value<int>("y"), element);
+                
+            }
+            // 2. 键盘
+            if (new_event.Value<string>("type") == "keyboard") {
+                //new_event.Value<JObject>("focused_element");
+                UIController.getFocusedElementInfo(element);
+            }
+
+            TreeNode element_node = UIExtractor.element_info_without_uitree(element);
+            if (element_node.type == "DataItem") {
+                Console.WriteLine(new_event["type"]);
+                Console.WriteLine(element.ToString(formatting: Newtonsoft.Json.Formatting.None));
+
+                // todo
+                // 获取文件整体内容，处理成结构化数据（调用已有python接口）
+
+                // 确定对应结构化中哪个信息（哪个value），是否待填，待填则处理成查询时需要输入的数据
+
+                // 查询（调用接口，可能和用户自然语言query是一个接口，暂时不用写，可fake一个结果）
+
+                // 在当前选中空格旁边弹出一个UI窗口，用户选中（或点击其它的单元格）后自动关闭
+                Form4_Typeline typeline = new Form4_Typeline();
+                typeline.init(new JArray()) ;
+                typeline.ShowDialog();
+
+                // 填回（无障碍API）
+            }
+
+        }
     }
 
 

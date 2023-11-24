@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>备选项页面</title>
+</head>
+<body>
+    <h1>备选项数据</h1>
+    <ul>
+        <li>选项 1</li>
+        <li>选项 2</li>
+        <li>选项 3</li>
+        <!-- 在这里添加更多的选项 -->
+    </ul>
+
+    <h2>输入您的意见</h2>
+    <textarea id="dialogBox" rows="4" cols="50"></textarea>
+
+    <button onclick="submitDialog()">提交</button>
+
+    <script>
+        function submitDialog() {
+            var inputText = document.getElementById('dialogBox').value;
+            alert("您输入的内容是: " + inputText);
+        }
+    </script>
+</body>
+</html>

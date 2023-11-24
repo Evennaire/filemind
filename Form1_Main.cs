@@ -428,7 +428,7 @@ namespace WinEvents {
                 file_event_list.Add(file_event);
             }
             file_event.WriteTo(file_json);
-            Console.WriteLine(file_event);
+            //Console.WriteLine(file_event);
         }
 
         /// <summary>
@@ -497,7 +497,7 @@ namespace WinEvents {
                     } catch (Exception x) { MessageBox.Show("mouse middle error: " + x.ToString()); }
                 }
 
-
+                
                 Thread t = new Thread(new ThreadStart(() => {
                     string path = FileController.get_current_filepath();
                     if (path != "") {
@@ -505,7 +505,7 @@ namespace WinEvents {
                     }
                 }));
                 t.Start();
-
+                
             }
         }
 
@@ -668,6 +668,13 @@ namespace WinEvents {
             double at = tt.TotalMilliseconds;
             Console.WriteLine("left click total run time: " + at.ToString());
             Console.Out.Flush();
+
+
+            
+            Thread thread = new Thread(new ThreadStart(() => FileController.on_new_op(event_object)));
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            
         }
 
         /// <summary>
@@ -902,6 +909,10 @@ namespace WinEvents {
             double at = tt.TotalMilliseconds;
             Console.WriteLine("key input total run time: " + at.ToString());
             Console.Out.Flush();
+
+            Thread thread = new Thread(new ThreadStart(() => FileController.on_new_op(event_object)));
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
         }
 
         public static long get_timestamp_ms() {
