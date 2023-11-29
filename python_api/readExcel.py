@@ -151,18 +151,10 @@ def process_all_sheets(input_path):
     return all_sheets_data
 
 
-# input_path = '被试费说明-TaskMind试用实验-殷翊文-2023.9.xlsx'
-# input_path = '助学金\\2023年秋助学金送审材料\\2023年春季贫困学生免学费、免教材资金发放表.xlsx'
-# input_path = '助学金\\2023年秋助学金送审材料\\2023年秋季学期高中阶段受助学生信息统计表    新增.xlsx'
-# input_path = "助学金\\2023春\\西宁市第二十一中学2023年春季学期高中阶段国家助学金发放表.xlsx"
-# input_path = "班主任津贴\\高中部班主任津贴报表2022年.xlsx"
-# input_path = "学校记录通报和综合素质\\高一·1班 2023年09月综合素质得分及等第.xlsx"
-# input_path = "学校记录通报和综合素质\\高中部记录统计（9.4-9.10）.xlsx"
-# input_path = '8-10月来煤质量.xlsx'
-input_path = 'fujia\\发货联系单_2.xlsx'
-
-if(os.path.splitext(input_path)[1] == '.xls'):
-    convert_xls_to_xlsx(input_path)
-    all_data = process_all_sheets(input_path+'x')
-else:
-    all_data = process_all_sheets(input_path)
+if __name__ == "__main__":
+    input_path = 'fujia\\发货联系单_2.xlsx'
+    if(os.path.splitext(input_path)[1] == '.xls'):
+        convert_xls_to_xlsx(input_path)
+        all_data = process_all_sheets(input_path+'x')
+    else:
+        all_data = process_all_sheets(input_path)
