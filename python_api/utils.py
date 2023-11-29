@@ -17,7 +17,6 @@ def construct_user(text):
 def gpt4_api(system, history):
     """ 返回str，参数为str,List """
     api_key = os.getenv('OPENAI_API_KEY')
-    api_key = 'REMOVED_SECRET'
     openai.api_key = api_key
 
     try:  # gpt-4-1106-preview: Returns a maximum of 4,096 output tokens. CONTEXT WINDOW 128,000 tokens
