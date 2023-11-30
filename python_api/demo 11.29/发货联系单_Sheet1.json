@@ -1,0 +1,81 @@
+{
+    "shipment_notice": {
+        "title": "发货通知单",
+        "number": "FJ-QES-CX-31-C",
+        "recipient": {
+            "name": "香港鲨鱼",
+            "date": "2023-11-03 00:00:00"
+        },
+        "items": [
+            {
+                "description": "品名",
+                "production_number": "生产单号",
+                "po_number": "PO#",
+                "specification": "规格型号",
+                "quantity": "数量（台）",
+                "carton_quantity": "箱数（CTNS)",
+                "gross_weight": "重量(KGS)",
+                "net_weight": "净重",
+                "volume": "体积(CBM)",
+                "spare_parts_box": "备件彩盒"
+            },
+            {
+                "description": "LA",
+                "production_number": "1737",
+                "po_number": "20078422",
+                "specification": "WS642AE",
+                "quantity": 1148,
+                "carton_quantity": 1148,
+                "gross_weight": 9987.6,
+                "net_weight": 8839.6,
+                "volume": 69.219,
+                "spare_parts_box": "A"
+            },
+            {
+                "品名": null,
+                "生产单号": null,
+                "PO#": null,
+                "规格型号": null,
+                "数量（台）": null,
+                "箱数（CTNS)": 1148,
+                "重量(KGS)": 9987.6,
+                "净重": 8839.6,
+                "体积(CBM)": 69.219,
+                "备件彩盒": null
+            }
+        ],
+        "product_description": "产品情况说明",
+        "invoice_number": "2023SY1951/2023SY1858-1",
+        "container_type": "柜型",
+        "container_detail": "6*40HQ",
+        "shipping_company": "德玛",
+        "bill_of_lading": "提单号",
+        "bill_of_lading_number": "COSU6368508520",
+        "port": "港口",
+        "port_detail": "LA/EP1",
+        "handler": {
+            "company_personnel": "本公司经办人",
+            "name": "毛莹斐",
+            "approval": "审批",
+            "approver": "杨琰",
+            "shipper": "发货人",
+            "shipper_detail": "金蝶",
+            "etd_label": "ETD",
+            "etd_date": "11-7",
+            "shipping_system": "系统",
+            "shipping_system_date": "2023-11-05 00:00:00",
+            "ledger_label": "台帐",
+            "ledger_detail": "12点截单",
+            "daily_shipping": "每日出货",
+            "ams_label": "AMS",
+            "customs_documents": "报关资料",
+            "customs_documents_detail": "核注清单",
+            "manifest_label": "舱单",
+            "bill_of_lading_confirmation": "提单确认",
+            "isf_label": "ISF",
+            "clearance_label": "清关",
+            "account_statement": "对帐单",
+            "7_point_label": "7 Point"
+        }
+    }
+}
