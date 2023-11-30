@@ -138,7 +138,7 @@ namespace WinEvents {
                     foreach (var parameter in parameters) {
                         if (parameter.Key.ToLower().Contains("file") && parameter.Value is string filePath) {
 
-                            var fileStream = new FileStream(filePath, FileMode.Open);
+                            var fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
                             var fileContent = new StreamContent(fileStream);
                             content.Add(fileContent, parameter.Key, Path.GetFileName(filePath));
                         } else if (parameter.Value is string stringValue) {

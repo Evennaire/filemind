@@ -11,9 +11,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 namespace WinEvents {
     public partial class Form4_Typeline : Form {
+        public string SelectedOption { get; private set; }
+        private Point lastClickLocation;
         public Form4_Typeline() {
             InitializeComponent();
 
@@ -24,6 +27,11 @@ namespace WinEvents {
             CefSharpSettings.WcfEnabled = true;
             chromiumWebBrowser1.JavascriptObjectRepository.Settings.LegacyBindingEnabled = true;
             chromiumWebBrowser1.JavascriptObjectRepository.Register("api", new Api(), isAsync: false, options: BindingOptions.DefaultBinder);
+
+            //初始化鼠标位置
+            this.MouseDown += (sender, e) => {
+            lastClickLocation = e.Location;
+        };
         }
 
 
@@ -33,7 +41,11 @@ namespace WinEvents {
             JObject res = JObject.Parse(res_json);
             string cmd = res["cmd"].ToString();
             if (cmd == "OK") {
-
+                SelectedOption = res["selectedOption"].ToString();
+            // 关闭窗口
+                this.Invoke((MethodInvoker) delegate {
+                this.Close();
+                });
             }
 
             // 调用网页js函数

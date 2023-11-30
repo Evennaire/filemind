@@ -1,4 +1,5 @@
 ﻿using Microsoft.Office.Interop.Excel;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using Excel = Microsoft.Office.Interop.Excel;
 using Word = Microsoft.Office.Interop.Word;
 
@@ -43,9 +45,9 @@ namespace WinEvents {
                     // 获取工作簿的完整路径
                     filePath = activeWorkbook.FullName;
 
-                    //Console.WriteLine("当前打开的Excel文件路径: " + filePath);
+                    Console.WriteLine("当前打开的Excel文件路径: " + filePath);
                 } else {
-                    //Console.WriteLine("没有打开的Excel工作簿。");
+                    Console.WriteLine("没有打开的Excel工作簿。");
                 }
                 // 释放资源
                 if (activeWorkbook != null) Marshal.ReleaseComObject(activeWorkbook);
@@ -54,7 +56,6 @@ namespace WinEvents {
             } catch { }
             return filePath;
         }
-
 
         static public string get_word() {
             string filePath = "";
@@ -75,7 +76,7 @@ namespace WinEvents {
 
 
 
-        static public void on_new_op(JObject new_event) {
+        static public async void on_new_op(JObject new_event) {
             // 填写操作
             JObject element = new JObject();
             // 1. 点击
@@ -96,19 +97,60 @@ namespace WinEvents {
 
                 // todo
                 // 获取文件整体内容，处理成结构化数据（调用已有python接口）
-
+                string filePath = get_current_filepath();
+                Dictionary<string, object> parameters = new Dictionary<string, object> {
+                    { "file", filePath }
+                };
+                JObject result = await Utils.PostDataToApiAsync("http://127.0.0.1:5000/processFile", parameters);
+                if (result["status"].ToString() == "200") {
+                    JObject structured_content = result["payload"] as JObject;
+                    Console.Write(structured_content);
+                    string json_content = JsonConvert.SerializeObject(structured_content);
+                    string filename = filePath.Split('\\').Last();
+                    Console.WriteLine(filename);
+                    ShowSelectionWindow(element, structured_content);
+                }
                 // 确定对应结构化中哪个信息（哪个value），是否待填，待填则处理成查询时需要输入的数据
 
                 // 查询（调用接口，可能和用户自然语言query是一个接口，暂时不用写，可fake一个结果）
 
                 // 在当前选中空格旁边弹出一个UI窗口，用户选中（或点击其它的单元格）后自动关闭
-                Form4_Typeline typeline = new Form4_Typeline();
-                typeline.init(new JArray()) ;
-                typeline.ShowDialog();
+                //Form4_Typeline typeline = new Form4_Typeline();
+                //typeline.init(new JArray()) ;
+                //typeline.ShowDialog();
+                
 
                 // 填回（无障碍API）
             }
 
+        }
+
+        static private void ShowSelectionWindow(JObject element, JObject structuredContent)
+        {
+            Form4_Typeline typeline = new Form4_Typeline();
+            //Console.WriteLine(element);
+            // 设置窗体的位置，可以根据需要调整
+            typeline.StartPosition = FormStartPosition.Manual;
+            //typeline.Left = Cursor.Position.X + 10;
+            //typeline.Top = Cursor.Position.Y;
+            typeline.Left = (int)element["autoids"][0]["left"] + 70;
+            typeline.Top = (int)element["autoids"][0]["top"];
+
+            // 在窗体中初始化选项列表
+            typeline.init(new JArray());
+            // 显示窗体
+            typeline.TopMost = true;//设置为顶层窗口 (Why not working??)
+            typeline.ShowDialog();
+
+            // 在这里获取用户选择的选项
+            string selectedOption = typeline.SelectedOption;
+
+            // 处理用户选择的选项，可以根据需要进行进一步操作
+            if (!string.IsNullOrEmpty(selectedOption))
+            {
+                Console.WriteLine($"用户选择了选项：{selectedOption}");
+                // 这里可以执行相应的操作，例如填回（无障碍API）
+            }
         }
     }
 
@@ -121,7 +163,7 @@ namespace WinEvents {
         public void start_watch() {
             List<string> pathsToMonitor = new List<string>
                 {
-                    @"D:\projects\filecopilot-任务空间"
+                    @"D:\vscodeProject\test" // 这里改成了我自己测试用的文件夹
                 };
 
             foreach (var path in pathsToMonitor) {
