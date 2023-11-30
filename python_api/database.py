@@ -77,7 +77,7 @@ def load_from_db(content, embedding) -> str:
  	# 构造 Prompt 并调用 GPT-4 API
 	prompt = "\n\n" + "\n\n---\n\n".join(contexts) + "\n\n-----\n\n"
 	print(prompt)
-	answer = gpt4_api_1(content, [construct_user(prompt)])
+	answer = gpt4_api(content, [construct_user(prompt)])
 	return answer
 
 
