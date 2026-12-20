@@ -16,3 +16,13 @@ bin/Release/GPUCache/
 bin/Release/locales/
 bin/Release/debug.log
 bin/Debug/resource/prompt1_evolved.json
+
+# Keep local credentials and generated files out of Git
+.env
+.env.*
+!.env.example
+!.env.sample
+apikey*.txt
+__pycache__/
+*.py[cod]
+bin/
